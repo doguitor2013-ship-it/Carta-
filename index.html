@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buenos días, mi amor ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+background:linear-gradient(135deg,#ff9a9e,#fad0c4,#fad0ff);
+font-family:Poppins,sans-serif;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+}
+
+.envelope{
+width:320px;
+height:220px;
+background:#ff4f7b;
+position:relative;
+border-radius:8px;
+cursor:pointer;
+transition:.5s;
+box-shadow:0 20px 40px rgba(0,0,0,.25);
+}
+
+.envelope:before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+border-left:160px solid transparent;
+border-right:160px solid transparent;
+border-top:110px solid #ff6f91;
+transform-origin:top;
+transition:.8s;
+z-index:3;
+}
+
+.open:before{
+transform:rotateX(180deg);
+}
+
+.card{
+position:absolute;
+left:50%;
+top:50%;
+transform:translate(-50%,-50%) scale(.2);
+width:90%;
+max-width:700px;
+background:white;
+padding:35px;
+border-radius:20px;
+box-shadow:0 15px 40px rgba(0,0,0,.2);
+opacity:0;
+transition:1s;
+text-align:center;
+z-index:5;
+}
+
+.show{
+opacity:1;
+transform:translate(-50%,-50%) scale(1);
+}
+
+.photo{
+width:180px;
+height:180px;
+border-radius:50%;
+object-fit:cover;
+border:6px solid #ff4f7b;
+margin-bottom:20px;
+}
+
+h1{
+font-family:"Dancing Script",cursive;
+font-size:50px;
+color:#ff2d55;
+margin-bottom:15px;
+}
+
+#message{
+white-space:pre-line;
+line-height:1.9;
+color:#444;
+font-size:18px;
+min-height:300px;
+}
+
+button{
+margin-top:25px;
+padding:14px 30px;
+border:none;
+border-radius:50px;
+background:#ff2d55;
+color:white;
+font-size:18px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+.heart{
+position:absolute;
+color:#ff4d6d;
+animation:fall linear infinite;
+opacity:.7;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10vh);}
+100%{transform:translateY(110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Cambia "foto.jpg" por una foto de ustedes -->
+<div class="card" id="card">
+
+<img class="photo" src="foto.jpg" alt="Nuestra foto">
+
+<h1>Buenos días, mi amor ❤️</h1>
+
+<div id="message"></div>
+
+<button onclick="alert('❤️ Te amo muchísimo. Gracias por existir. ❤️')">
+Te amo 💕
+</button>
+
+</div>
+
+<div class="envelope" id="envelope"></div>
+
+<!-- Cambia el enlace por la canción que quieras -->
+<audio id="music" loop>
+<source src="TU-CANCION.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+const envelope=document.getElementById("envelope");
+const card=document.getElementById("card");
+const music=document.getElementById("music");
+
+const text=`Buenos días, mi princesa. ☀️❤️
+
+Hoy quiero que empieces el día con una sonrisa, porque esa sonrisa ilumina mi mundo.
+
+Quiero darte las gracias por estar en mi vida, por acompañarme, por escucharme y por hacer que incluso los días más difíciles sean más bonitos con solo saber que te tengo.
+
+Eres una mujer increíble, fuerte, inteligente y hermosa, y cada día me enamoro un poquito más de ti.
+
+Deseo que hoy todo te salga de maravilla, que cumplas cada meta que tengas y que nunca olvides lo especial que eres para mí.
+
+Prometo seguir cuidando de nosotros y construyendo recuerdos contigo, porque eres una de las mejores cosas que me han pasado.
+
+Espero que este pequeño detalle te saque una sonrisa y te recuerde cuánto te amo.
+
+Que tengas un día maravilloso, mi amor.
+
+Con todo mi corazón,
+
+❤️ Juanjo ❤️`;
+
+envelope.onclick=()=>{
+
+envelope.classList.add("open");
+
+setTimeout(()=>{
+envelope.style.display="none";
+card.classList.add("show");
+music.play().catch(()=>{});
+typeWriter();
+},700);
+
+}
+
+let i=0;
+
+function typeWriter(){
+
+if(i<text.length){
+
+document.getElementById("message").innerHTML+=text.charAt(i);
+
+i++;
+
+setTimeout(typeWriter,28);
+
+}
+
+}
+
+for(let i=0;i<50;i++){
+
+const h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML="❤";
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.fontSize=(15+Math.random()*25)+"px";
+
+h.style.animationDuration=(5+Math.random()*7)+"s";
+
+h.style.animationDelay=Math.random()*5+"s";
+
+document.body.appendChild(h);
+
+}
+
+</script>
+
+</body>
+</html>
